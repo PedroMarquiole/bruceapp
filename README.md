@@ -55,6 +55,10 @@ todas as rotas redirecionando para `index.html`. No Netlify, `netlify.toml` já 
 cabeçalhos de segurança; em outra hospedagem, replique a CSP e os cabeçalhos desse arquivo. Para instalar no iPhone: abra o site no Safari, toque em Compartilhar e em
 "Adicionar à Tela de Início". Lembretes por notificação só funcionam com o app instalado assim.
 
+Na Vercel, `vercel.json` faz o mesmo papel do `netlify.toml`.
+
+O site de autenticação de peças fica em `public/auth/` e abre em `/auth/`. É separado do app.
+
 ## Documentação
 
 - [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) — o que o app faz e não faz

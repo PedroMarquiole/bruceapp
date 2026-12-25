@@ -108,6 +108,20 @@ begin
   select count(*) into n from public.exercises;
   if n <> 0 then raise exception 'FALHA: anônimo vê o catálogo'; end if;
 
+  -- auth (peças): sem acesso direto, nem para visitante nem para conta logada ----------------------
+  begin
+    select count(*) into n from public.pecas_pedidos;
+    raise exception 'FALHA: anônimo lê pecas_pedidos';
+  exception when insufficient_privilege then null;
+  end;
+  execute 'reset role';
+  execute 'set local role authenticated';
+  begin
+    select count(*) into n from public.pecas_ajustes;
+    raise exception 'FALHA: conta logada lê pecas_ajustes';
+  exception when insufficient_privilege then null;
+  end;
+
   execute 'reset role';
   raise exception 'RLS_OK';
 end;

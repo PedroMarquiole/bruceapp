@@ -58,6 +58,9 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         navigateFallback: '/index.html',
+        // /auth é um site separado (autenticação de peças), fora do app e do cache offline.
+        navigateFallbackDenylist: [/^\/auth(\/|\?|$)/],
+        globIgnores: ['auth/**'],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         cleanupOutdatedCaches: true,
         // Recebe e mostra as notificações de lembrete (Web Push).

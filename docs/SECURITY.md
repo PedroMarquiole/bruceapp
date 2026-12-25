@@ -61,6 +61,9 @@ formal.
 
 ## Ao mudar algo
 
+- `/auth` é público e tem painel próprio com senha. Fica na mesma origem do app, então qualquer
+  script novo em `public/auth/` precisa do mesmo cuidado que o código do app.
+- Os cabeçalhos de `vercel.json` e `netlify.toml` devem ser iguais.
 - Novo domínio externo → atualizar a CSP em `netlify.toml`.
 - Nova tabela → RLS + políticas + caso em `supabase/tests/rls_test.sql` + rodar os advisors do
   Supabase.

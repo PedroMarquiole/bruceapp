@@ -6,6 +6,10 @@ project_id = "bfhfikboegfrzkhylfwz"
 [functions.send-reminders]
 verify_jwt = false
 
+# Site público /auth: a função confere a senha e a sessão do painel por conta própria.
+[functions.pecas]
+verify_jwt = false
+
 [functions.food-lookup]
 verify_jwt = true
 

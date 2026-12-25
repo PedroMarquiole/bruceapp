@@ -63,6 +63,14 @@ podem criar conta, e as funções dos gatilhos de conta.
 | `send-reminders` | Lembretes de hábitos e treino por Web Push                   | `x-cron-secret` ou JWT (só teste)  |
 | `delete-account` | Apaga fotos e a conta; o banco apaga o resto em cascata      | JWT do usuário + `confirm=EXCLUIR` |
 
+## auth (rota /auth)
+
+Site separado do app, para autenticação de peças. Tabelas `pecas_ajustes`, `pecas_sessoes`,
+`pecas_tentativas`, `pecas_pedidos` e `pecas_certificados`, com RLS ligado e sem políticas: só a
+Edge Function `pecas` acessa, com a service role. Ela não usa JWT do Supabase; o painel tem senha
+(scrypt) e sessão de 7 dias próprias. Fotos no bucket privado `pecas-fotos`, por URL assinada de
+1 hora. A função `delete-account` não toca nesses dados.
+
 ## Retenção
 
 Os dados ficam até o usuário apagar. Conversas com a IA podem ser apagadas na tela do Bruce. A exclusão da conta apaga tudo em cascata.
